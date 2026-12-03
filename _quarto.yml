@@ -1,0 +1,16 @@
+title: "Beyond Hazardous Drinking: Drinking Motives and Baseline Alcohol Craving Among Heavy Social Drinkers"
+author: "Vidhi Patel"
+date: "2026-11-30"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: true
+    theme: cosmo
+    number-sections: true
+execute:
+  echo: true
+  message: false
+  warning: false

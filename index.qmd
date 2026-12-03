@@ -1,0 +1,1122 @@
+---
+title: "Beyond Hazardous Drinking: Drinking Motives and Baseline Alcohol Craving Among Heavy Social Drinkers"
+author: "Vidhi Patel"
+date: "2026-11-30"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    code-summary: "Show code"
+    embed-resources: true
+    theme: cosmo
+    number-sections: true
+execute:
+  echo: true
+  message: false
+  warning: false
+---
+
+# Introduction
+
+Alcohol craving, the subjective desire or urge to consume alcohol, is a clinically relevant feature of alcohol use disorder (AUD). Stohs et al. (2019) found that greater craving at discharge from residential addiction treatment was associated with an increased likelihood of relapse over the following 3 and 12 months. Similarly, a meta-analysis of 36 studies involving 4,868 treatment-seeking individuals with substance use disorders identified craving as a modest risk factor for subsequent substance use, although associations varied considerably across studies (Cavicchioli et al., 2020). These findings suggest that craving is clinically informative but is neither a necessary nor sufficient explanation for drinking behaviour. Although evidence from treatment-seeking populations may not generalize directly to heavy social drinkers, identifying psychological characteristics associated with craving in this population may help clarify individual differences in the motivation to consume alcohol.
+
+One factor that may account for variability in craving is the reason an individual drinks. Cooper's (1994) four-factor motivational model distinguishes drinking motives along two dimensions: whether the anticipated outcome involves positive or negative reinforcement, and whether that outcome is internally or externally focused. Enhancement motives reflect drinking to increase positive affect (internal positive reinforcement), whereas coping motives reflect drinking to alleviate negative affect (internal negative reinforcement). Social motives reflect drinking to obtain social rewards (external positive reinforcement), and conformity motives reflect drinking to avoid social rejection or pressure (external negative reinforcement). Empirical evidence suggests that these motives are differentially associated with drinking behaviour. For example, in a large sample of Belgian university and college students, Van Damme et al. (2013) found that enhancement, coping and social motives were associated with greater likelihood of problematic drinking, whereas conformity motives showed an inverse association. However, associations with drinking behaviour do not necessarily correspond to associations with craving, since an individual may experience a desire to drink without acting on it.
+
+Research directly examining craving provides further support for distinguishing between drinking motives. Cousijn et al. (2014) reported positive correlations between both coping and enhancement motives and alcohol craving assessed before an experimental task. Both motives were also positively correlated with AUDIT scores, suggesting overlap between motivational characteristics, craving and hazardous drinking severity. In a 21-day ecological momentary assessment study of 403 frequent drinkers, Waddell et al. (2021) found that increases in negative affect were more strongly associated with momentary craving among individuals endorsing higher coping motives. Their exploratory analyses also linked enhancement motives to elevated craving outside drinking episodes, while associations involving social and conformity motives were less straightforward. Collectively, these findings provide a rationale for expecting internally focused drinking motives to be particularly relevant to craving. Individuals who anticipate that alcohol will alter their emotional experiences may report stronger urges to drink, whereas socially focused motives may depend more on the immediate interpersonal context. These are potential theoretical explanations rather than mechanisms directly assessed in the present study.
+
+An important question is whether drinking motives account for variability in craving beyond what is captured by hazardous drinking severity. The Alcohol Use Disorders Identification Test (AUDIT) assesses alcohol consumption, dependence symptoms and alcohol-related harms (Saunders et al., 1993), whereas drinking motive measures characterize the anticipated functions of alcohol use. Although these constructs are related, individuals with similar AUDIT scores may differ in their reasons for drinking and their subjective desire to consume alcohol. Examining their incremental contributions within the same statistical model may therefore clarify whether motivational assessments provide information about craving beyond a broader measure of drinking severity. This distinction may be clinically useful in generating hypotheses about individualized assessment and craving-management strategies, although the present analysis does not evaluate treatment outcomes.
+
+The present secondary analysis uses baseline data from a study that investigated the effects of moderate-intensity exercise on alcohol craving following an alcohol prime in heavy social drinkers. Rather than examining intervention effects, this secondary analysis focuses on individual differences in craving before alcohol administration. Specifically, a nested multiple linear regression was used to examine whether (1) the four drinking motives collectively accounted for additional variance in baseline craving beyond age and sex, (2) hazardous drinking severity explained additional variance beyond demographics and drinking motives, and (3) drinking motives retained explanatory value after accounting for demographics and hazardous drinking severity. Based on the motivational framework and previous empirical findings, positive associations were expected for coping and enhancement motives, with less certain directional expectations for social and conformity motives.
+
+# Methods
+
+## Data source and preparation
+
+### Study design, participants and measures
+
+**Design and participants.** This secondary analysis used baseline observations from the alcohol and exercise study from the The Research on Addiction & Disparities Laboratory at Western University. The parent study recruited 68 heavy social drinkers aged 19–65 years from a Canadian community and randomly assigned them to treadmill walking or colouring after alcohol administration (Gavigan et al., 2026). Eligibility included consuming 10–40 standard drinks per week and binge drinking one to five times per week over the preceding six months. Individuals with severe alcohol use disorder or a history of treatment seeking for alcohol use disorder were excluded, among other eligibility restrictions.The present analysis uses only pre-beverage measurements, so each participant contributes one observation and exercise condition is not a predictor. This analysis is a cross-sectional secondary analysis, not a test of the randomized intervention.
+
+**Data access.** Participant-level data will remain confidential and will not be uploaded to GitHub or made publicly available. The dataset will be provided privately to the instructional team for reproducibility and assessment, while the analysis code and approved research outputs will be shared through GitHub. The available CSV contains a subset of the parent study sample.
+
+**Alcohol craving.** Baseline craving was measured using the eight-item Alcohol Urge Questionnaire (AUQ; Bohn et al., 1995), with responses on a seven-point scale and higher appropriately scored values indicating greater craving. The analysis uses the supplied `auq_tot0` composite score, which was obtained through averaging the item scores.
+
+**Drinking motives.** The 20-item Drinking Motives Questionnaire–Revised (DMQ-R; Cooper, 1994) assesses coping, enhancement, social and conformity motives. Each five-item subscale was averaged on the 1–5 response scale, with higher scores indicating more frequent endorsement. Subscales with any missing item were treated as missing. Internal consistency was assessed using Cronbach's alpha. 
+
+**Hazardous drinking severity and demographics.** The ten-item Alcohol Use Disorders Identification Test (AUDIT; Saunders et al., 1993) assesses alcohol consumption, dependence symptoms and alcohol-related harms. Higher total scores (0–40) indicate greater severity. This analysis uses the `audit_tot` in the dataset for the AUDIT score.
+
+**Biological sex**: This was the only categorical predictor, with male coded as 1 serving as the reference category and female coded as 2 as the comparison category. Age, coping, enhancement, social and conformity drinking motives, and AUDIT scores were modeled as continuous predictors.
+
+**Statistical approach.** Analyses were conducted in R using ordinary least-squares regression. Data preparation included checking unique participant identifiers, scoring subscales, examining missingness, and retaining the same complete-case sample for all candidate models. All six continuous predictors (age, the four drinking motive scores, and AUDIT) were mean-centered using their means in the complete-case analytic sample before fitting the regression models. The AUQ outcome and categorical sex predictor were not centered. Centering makes the intercept interpretable at average predictor values without changing the measurement units of the slopes or the model fit. Original scores were retained for descriptive statistics, correlations and exploratory plots. Pearson correlations were used to describe unadjusted associations. Nested partial F-tests evaluated whether blocks of additional coefficients improved model fit. All four primary models were compared in a single ANOVA call, which uses the full model residual mean square and residual degrees of freedom for each incremental F-test. R², adjusted R², changes in R² and root mean squared error (RMSE) were examined alongside AIC and BIC together rather than relying on a single fit index. Model diagnostics assessed residual linearity, normality, constant variance, multicollinearity and influential observations. A sensitivity analysis refitted the relevant models after temporarily excluding cases with Cook's distance above 4/N. All primary models retained all complete cases. Individual regression coefficient tests and the Pearson correlation test were two-sided; 95% confidence intervals were reported. The nested F-tests evaluated improvements in fit using the upper tail of the F distribution. Individual coefficient tests were interpreted as exploratory.
+
+
+
+### Statistical software
+
+```{r}
+library(dplyr)       # Select, transform and summarize variables
+library(tidyr)       # Reshape tables and remove incomplete rows
+library(ggplot2)     # Create figures
+library(broom)       # Extract model fit and coefficient statistics as tables
+library(performance) # Check regression assumptions
+library(gt)          # Format reproducible tables
+library(readr)       # Import CSV files
+library(ggeffects)   # Calculate model-based predicted scores and intervals
+library(janitor)     # Standardize variable names
+library(psych)       # Calculate internal consistency of questionnaire scales
+```
+
+### Data import and validation
+
+```{r}
+# Import data and standardize column names
+# The confidential CSV stays local and is not committed to the public repository
+alc_raw <- read_csv("alcEx_submission.csv", show_col_types = FALSE) |>
+  clean_names() #turns names into snake_case
+```
+
+### Drinking motive scoring
+
+The scoring uses the standard DMQ-R item order (Cooper, 1994). Each subscale is the mean of its five items, and incomplete subscales are coded missing.
+
+```{r}
+# paste0() constructs the item column names from their questionnaire numbers.
+# Each vector defines the five items for one DMQ-R subscale.
+coping_items <- paste0("dmqr_", c(1, 4, 6, 15, 17))
+enhancement_items <- paste0("dmqr_", c(7, 9, 10, 13, 18))
+social_items <- paste0("dmqr_", c(3, 5, 11, 14, 16))
+conformity_items <- paste0("dmqr_", c(2, 8, 12, 19, 20))
+
+motive_items <- c(coping_items, enhancement_items,
+                  social_items, conformity_items)
+
+# Check that all necessary variables exist.If any are missing, it stops the analysis and tells you which ones.
+required <- c("auq_tot0", "age", "sex", "audit_tot", motive_items)
+missing_columns <- setdiff(required, names(alc_raw))
+if (length(missing_columns) > 0) {
+  stop("Missing columns: ", paste(missing_columns, collapse = ", "))
+}
+
+
+# rowMeans() averages the five items for each participant. By default, any
+# missing item makes the subscale missing. pick(all_of()) selects the items.
+# factor() treats sex as a categorical rather than continuous predictor
+# The first factor level is the reference; inspect levels below; 
+alc_scored <- alc_raw |>
+  mutate(
+    coping = rowMeans(pick(all_of(coping_items))),
+    enhancement = rowMeans(pick(all_of(enhancement_items))),
+    social = rowMeans(pick(all_of(social_items))),
+    conformity = rowMeans(pick(all_of(conformity_items))),
+    sex = factor(sex) #sex ref is male (1) 
+  )
+
+```
+
+### Missing data and analytic sample
+
+```{r}
+model_vars <- c("auq_tot0", "age", "sex", "coping", "enhancement",
+                "social", "conformity", "audit_tot")
+
+# Summarize missingness before excluding incomplete observations.
+alc_scored |>
+  summarise(across(all_of(model_vars), ~ sum(is.na(.x)))) |>
+  pivot_longer(everything(), names_to = "Variable",
+               values_to = "Missing") |>
+  gt() |>
+  tab_caption("Table 1. Missing values for each analysis variable before complete-case exclusion.")|>
+  tab_source_note(
+    "Missing DMQ-R responses were not treated as non-endorsement because the lowest valid response category (1) already represents almost never or never drinking for a particular motive. Missing responses indicate a lack of answering the item rather than an absence of endorsement."
+  )
+# Keep the same complete-case sample so models can be compared fairly
+# complete.cases() identifies rows with no missing model variables
+# drop_na() removes those with any missing model variable. This ensures model-fit differences reflect the added predictors, not changes in sample.
+complete_rows <- complete.cases(alc_scored[, model_vars])
+
+alc <- alc_scored |>
+  select(all_of(model_vars)) |>
+  drop_na() |>
+  droplevels()
+
+n <- nrow(alc)
+
+
+data.frame(
+  Imported = nrow(alc_raw),
+  Analyzed = n,
+  Excluded = nrow(alc_raw) - n
+) |>
+  gt() |>
+  tab_caption("Table 2. Participant counts before and after complete-case exclusion")
+```
+
+### Internal consistency of drinking motives
+
+```{r}
+# Compute alpha on the same sample used for the models.
+# Alpha summarizes internal consistency among the five items in each scale;
+# it does not establish validity or prove the items are unidimensional.
+# DMQ-R items have no reverse scoring under the standard key.
+reliability_data <- alc_scored[complete_rows, ]
+
+alpha_coping <- psych::alpha(
+  reliability_data |> select(all_of(coping_items)), check.keys = FALSE)
+alpha_enhancement <- psych::alpha(
+  reliability_data |> select(all_of(enhancement_items)), check.keys = FALSE)
+alpha_social <- psych::alpha(
+  reliability_data |> select(all_of(social_items)), check.keys = FALSE)
+alpha_conformity <- psych::alpha(
+  reliability_data |> select(all_of(conformity_items)), check.keys = FALSE)
+
+data.frame(
+  Subscale = c("Coping", "Enhancement", "Social", "Conformity"),
+  Alpha = c(alpha_coping$total$raw_alpha,
+            alpha_enhancement$total$raw_alpha,
+            alpha_social$total$raw_alpha,
+            alpha_conformity$total$raw_alpha)
+) |>
+  gt() |>
+  tab_caption("Table 3. Internal consistency (Cronbach’s alpha) of the four drinking motive subscales.") |>
+  tab_source_note(
+  "Cronbach's alpha was calculated to assess internal consistency within each drinking motive subscale in the present sample. All four subscales demonstrated acceptable to good internal consistency.") |>
+  fmt_number(columns = Alpha, decimals = 3)
+```
+
+### Sample characteristics and descriptive statistics
+
+```{r}
+# Summarize continuous variables to describe the analytic sample
+# across() applies mean, SD, minimum and maximum to each selected variable
+# pivot_longer() reorganizes the resulting columns into one row per variable
+# Use a separator that does not occur in existing variable names
+descriptives <- alc |>
+  summarise(
+    across(
+      c(age, auq_tot0, coping, enhancement, social, conformity, audit_tot),
+      list(mean = mean, sd = sd, min = min, max = max),
+      .names = "{.col}__{.fn}" #{.col} inserts the original variable name, {.fn} inserts the name of the statistical function.
+    )
+  ) |>
+  pivot_longer(
+    everything(),
+    names_to = c("variable", ".value"),
+    names_sep = "__" #tells R where to split each column name
+  )
+
+descriptives |>
+  gt() |>
+  tab_caption("Table 4. Descriptive statistics for the continuous analysis variables.") |>
+  tab_header(title = "Descriptive statistics") |>
+  fmt_number(columns = where(is.numeric), decimals = 2)
+```
+
+```{r}
+# Categorical frequency counts.
+sex_counts <- alc |>
+  count(sex) |>
+  mutate(Percent = 100 * n / sum(n))
+
+sex_counts |>
+  mutate(sex = recode(as.character(sex),
+                      "1" = "Male",
+                      "2" = "Female")) |>
+  gt() |>
+  tab_caption("Table 5. Distribution of biological sex in the analytic sample.") |>
+  cols_label(sex = "Sex", n = "Frequency", Percent = "Percent") |>
+  fmt_number(columns = Percent, decimals = 1)
+```
+
+```{r}
+#| label: fig-craving-distribution
+#| fig-cap: "Distribution of baseline alcohol craving, with a kernel density curve."
+# Scale the histogram to density so the density curve uses the same y-axis.
+ggplot(alc, aes(x = auq_tot0)) +
+  geom_histogram(aes(y = after_stat(density)), bins = 12,
+                 fill = "#C9A0DC", color = "white", alpha = 0.8) +
+  geom_density(linewidth = 0.9, color = "#9A3038") +
+  labs(x = "Baseline AUQ score", y = "Density") +
+  theme_minimal(base_size = 12)
+
+# Assess the distribution of baseline alcohol craving
+# Shapiro-Wilk tests for departures from normality
+auq_shapiro <- shapiro.test(alc$auq_tot0)
+
+# Calculate skewness and excess kurtosis
+auq_skewness <- psych::skew(alc$auq_tot0)
+auq_kurtosis <- psych::kurtosi(alc$auq_tot0)
+```
+
+The available extract contained `r nrow(alc_raw)` participants, of whom `r n` were included and `r nrow(alc_raw)-n` were excluded by complete-case analysis. Missingness occurred in coping (`r sum(is.na(alc_scored$coping))` participants), enhancement (`r sum(is.na(alc_scored$enhancement))`), and conformity (`r sum(is.na(alc_scored$conformity))`); these counts overlap. No missing values were observed for age, sex, baseline AUQ, social motives or AUDIT. The analytic sample had a mean age of `r sprintf("%.2f", mean(alc$age))` years (SD = `r sprintf("%.2f", sd(alc$age))`), a mean AUQ score of `r sprintf("%.2f", mean(alc$auq_tot0))` (SD = `r sprintf("%.2f", sd(alc$auq_tot0))`), and mean AUDIT score of `r sprintf("%.2f", mean(alc$audit_tot))` (SD = `r sprintf("%.2f", sd(alc$audit_tot))`). Males and females accounted for `r sex_counts$n[1]` (`r sprintf("%.1f", sex_counts$Percent[1])`%) and `r sex_counts$n[2]` (`r sprintf("%.1f", sex_counts$Percent[2])`%) participants, respectively. Social and enhancement motives were endorsed more frequently on average than coping and conformity motives. Internal consistency was adequate for all four subscales (α = `r sprintf("%.3f", min(c(alpha_coping$total$raw_alpha, alpha_enhancement$total$raw_alpha, alpha_social$total$raw_alpha, alpha_conformity$total$raw_alpha)))`–`r sprintf("%.3f", max(c(alpha_coping$total$raw_alpha, alpha_enhancement$total$raw_alpha, alpha_social$total$raw_alpha, alpha_conformity$total$raw_alpha)))`). Baseline alcohol craving scores exhibited modest positive skewness
+(`r sprintf("%.2f", auq_skewness)`) and negative excess kurtosis
+(`r sprintf("%.2f", auq_kurtosis)`). The Shapiro–Wilk test indicated
+a statistically significant departure from normality
+(*W* = `r sprintf("%.3f", auq_shapiro$statistic)`,
+*p* = `r sprintf("%.3f", auq_shapiro$p.value)`). However, linear
+regression assumes normality of the conditional errors rather than
+normality of the outcome itself. Residual normality was therefore
+assessed separately during model diagnostics.
+
+### Exploratory predictor–outcome relationships
+
+The following scatterplots display unadjusted associations between drinking motives and baseline craving. Exploratory scatterplots were generated for coping and enhancement motives because previous research and the motivational model of alcohol use provided a theoretical basis for expecting positive associations between internally focused drinking motives and baseline craving. Fitted regression lines represent unadjusted associations, with shaded bands indicating 95% confidence intervals for the estimated mean.
+
+```{r}
+#| label: fig-coping-unadjusted
+#| fig-cap: "Unadjusted association of coping motives with baseline alcohol craving."
+# Display individual observations with horizontal jitter
+# to reduce overlapping points without altering the regression fit.
+ggplot(alc, aes(x = coping, y = auq_tot0)) +
+  geom_point(
+    position = position_jitter(width = 0.05, height = 0, seed = 123),
+    alpha = 0.75
+  ) +
+  geom_smooth(method = "lm", se = TRUE, color = "#27638A") +
+  labs(
+    x = "Coping motives (mean score)",
+    y = "Baseline AUQ score"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+```{r}
+#| label: fig-enhancement-unadjusted
+#| fig-cap: "Unadjusted association of enhancement motives with baseline alcohol craving."
+ggplot(alc, aes(x = enhancement, y = auq_tot0)) +
+  geom_point(
+    position = position_jitter(width = 0.05, height = 0, seed = 123),
+    alpha = 0.75
+  ) +
+  geom_smooth(method = "lm", se = TRUE, color = "#27638A") +
+  labs(
+    x = "Enhancement motives (mean score)",
+    y = "Baseline AUQ score"
+  ) +
+  theme_minimal(base_size = 12)
+```
+
+Both coping and enhancement motives showed positive unadjusted associations with baseline alcohol craving. The association was descriptively stronger for coping motives than for enhancement motives, consistent with their zero-order correlations (*r* = `r sprintf("%.2f", cor(alc$coping, alc$auq_tot0))` and *r* = `r sprintf("%.2f", cor(alc$enhancement, alc$auq_tot0))`, respectively). Considerable variability in craving was observed among participants with similar motive scores, suggesting that neither motive alone fully accounts for individual differences in craving. Visual inspection of the scatterplots did not reveal obvious systematic curvature, although linearity was assessed more directly through subsequent regression diagnostics. These exploratory findings were consistent with the theoretical expectation that internally focused drinking motives would be positively associated with baseline craving.
+
+### Zero-order correlations
+
+Pearson correlations describe the direction and strength of the unadjusted linear relationships between craving, drinking motives and AUDIT. Comparing these correlations with the adjusted regression coefficients helps clarify whether the direction or strength of an association changes when other predictors are included.
+
+```{r}
+# Use the SAME complete-case sample as the regression models, so differences
+# between correlations and adjusted coefficients are not due to missingness
+
+cor_data <- alc |>
+  select(auq_tot0, coping, enhancement, social, conformity, audit_tot)
+
+# cor() computes all pairwise Pearson correlations. Each value ranges from
+# -1 to +1; positive values indicate that higher scores tend to occur together.
+# The diagonal is 1 because each variable is perfectly correlated with itself.
+correlations <- cor(cor_data, method = "pearson", use = "all.obs")
+
+# Convert the matrix to a data frame, retaining row labels for a readable table.
+cor_table <- as.data.frame(correlations)
+cor_table <- tibble::rownames_to_column(cor_table, var = "Variable")
+
+cor_table |>
+  gt() |>
+  tab_caption("Table 6. Pearson correlations among baseline craving, drinking motives and AUDIT scores.") |>
+  tab_header(title = "Pearson correlation matrix") |>
+  fmt_number(columns = where(is.numeric), decimals = 2)
+```
+
+Craving was positively correlated with coping (*r* = `r sprintf("%.2f", correlations["auq_tot0", "coping"])`), enhancement (*r* = `r sprintf("%.2f", correlations["auq_tot0", "enhancement"])`), and AUDIT (*r* = `r sprintf("%.2f", correlations["auq_tot0", "audit_tot"])`). Conformity showed a weak positive correlation (*r* = `r sprintf("%.2f", correlations["auq_tot0", "conformity"])`), whereas social motives showed a weak negative correlation (*r* = `r sprintf("%.2f", correlations["auq_tot0", "social"])`). 
+
+## Regression model specification
+
+### Rationale for candidate models
+
+Four nested regression models were specified to examine the incremental contributions of demographic characteristics, drinking motives, and hazardous drinking severity to baseline alcohol craving. 
+
+Model 0 (M0) was an intercept-only model, providing a baseline against which subsequent models could be compared. 
+
+Model 1 (M1) included age and sex to account for demographic characteristics. 
+
+Model 2 (M2) added the four drinking motives (coping, enhancement, social, and conformity) to determine whether drinking motives collectively explained additional variance in craving beyond demographics. The four drinking motives were entered simultaneously as separate predictors in Model 2 to assess their collective contribution to explained variance in baseline craving beyond demographic characteristics. Entering the motives as a block avoids imposing an arbitrary order of entry, as the incremental variance attributed to each motive would otherwise depend on which motives were entered first. Although their collective contribution was evaluated through nested model comparisons, individual regression coefficients were examined to determine the unique association of each motive with craving while controlling for the remaining predictors.
+
+Model 3 (M3) additionally included AUDIT scores to determine whether hazardous drinking severity explained additional variance beyond demographics and drinking motives.
+
+A supplementary reduced model containing only age, sex, and AUDIT scores was also specified and compared with M3. This comparison was necessary because the original nested model sequence for M3 examined the incremental contribution of AUDIT scores beyond drinking motives but did not directly assess whether drinking motives collectively explained additional variance beyond hazardous drinking severity. By comparing the reduced model with M3, the incremental contribution of the four drinking motives could be isolated while accounting for demographic characteristics and AUDIT scores.
+
+### Mean-centering continuous predictors
+
+```{r}
+# Identify the six continuous predictors to center.
+continuous_predictors <- c("age", "coping", "enhancement", "social",
+                           "conformity", "audit_tot")
+
+# Save the original complete-case sample means for interpretation and plotting.
+centering_means <- sapply(alc[continuous_predictors], mean)
+
+# Subtract each predictor's sample mean in a separate modeling dataset.
+# Keep alc unchanged for descriptive statistics and plots on the original scale.
+# Retain the existing column names so coefficient extraction and inline R
+# expressions continue to refer to the correct predictors.
+alc_model <- alc |>
+  mutate(across(all_of(continuous_predictors), ~ .x - mean(.x)))
+```
+
+### Nested model definitions
+
+```{r}
+# lm() estimates ordinary least-squares regression for the continuous AUQ
+# outcome. 
+# mod0: Null model; the intercept estimates the sample mean craving.
+mod0 <- lm(
+  auq_tot0 ~ 1,
+  data = alc_model
+)
+
+# mod1: Demographics
+mod1 <- lm(
+  auq_tot0 ~ age + sex,
+  data = alc_model
+)
+
+# mod2: Add all four drinking motives
+mod2 <- lm(
+  auq_tot0 ~ age + sex + coping + enhancement + social + conformity,
+  data = alc_model
+)
+
+# mod3: Add hazardous drinking severity
+mod3 <- lm(
+  auq_tot0 ~ age + sex + coping + enhancement + social + conformity +
+    audit_tot,
+  data = alc_model
+)
+```
+
+### Interpretation of model parameters
+
+```r
+summary(mod0)
+summary(mod1)
+summary(mod2)
+summary(mod3)
+```
+
+Continuous predictors were mean-centered to improve the interpretability of the intercept, as a value of zero on the original scale was not meaningful (e.g., an age of zero years). Mean-centering allows the intercept to represent expected craving at average predictor values rather than at potentially unrealistic values, without altering the regression slopes or model fit.
+
+The null model intercept estimates average craving in the analytic sample (`r sprintf("%.3f", unname(coef(mod0)[1]))`). In Model 1, the intercept (`r sprintf("%.3f", unname(coef(mod1)[1]))`) estimates mean craving for males at the sample mean age (`r sprintf("%.2f", centering_means[["age"]])` years). In Model 2, the intercept (`r sprintf("%.3f", unname(coef(mod2)[1]))`) additionally holds the four drinking motive scores at their respective sample means. In Model 3, the intercept (`r sprintf("%.3f", unname(coef(mod3)[1]))`) estimates mean craving for males at the sample means of age, all four drinking motives and AUDIT. Zero on a centered predictor represents its original sample mean, not a score of zero on the original scale. Each slope retains its original interpretation: the estimated difference in mean baseline AUQ associated with a one-unit difference in that predictor, holding the remaining predictors constant. The sex coefficient represents the estimated difference in mean craving between females and males, holding the remaining predictors constant.
+
+# Results
+
+## Model comparison
+
+### Nested-model F-tests
+
+```{r}
+# Compare all four nested models in a single ANOVA call
+# Each row tests the predictors added relative to the preceding model
+# R uses the residual mean square of mod3 for all three F-tests
+tests <- anova(mod0, mod1, mod2, mod3)
+
+# Keep the ANOVA columns needed for the comparison table.
+# Res.Df describes each model; the F-test denominator is mod3's residual df
+tests <- tests |>
+  as.data.frame() |>
+  select(Res.Df, Df, F, `Pr(>F)`) |>
+  rename(
+    Residual.df = Res.Df,
+    Nested.df = Df,
+    Nested.F.stat = F,
+    Nested.p.value = `Pr(>F)`
+  ) |>
+  mutate(Nested.denominator.df = ifelse(is.na(Nested.df), NA,
+                                        df.residual(mod3)))
+```
+
+### Model fit statistics
+
+```{r}
+# Use broom::glance for ordinary linear regression
+# glance() returns one row per model containing AIC, BIC, R², adjusted R²,
+# residual standard deviation and degrees of freedom, among other statistics
+glance0 <- broom::glance(mod0)
+glance1 <- broom::glance(mod1)
+glance2 <- broom::glance(mod2)
+glance3 <- broom::glance(mod3)
+
+mods <- c(
+  "mod0: Null",
+  "mod1: + Age and sex",
+  "mod2: + Drinking motives",
+  "mod3: + AUDIT"
+)
+
+glances <- rbind(glance0, glance1, glance2, glance3)
+```
+
+### Incremental explained variance and RMSE
+
+```{r}
+# Combine overall fit indices and incremental nested-model tests
+# cbind() joins columns in the same model order; lag() retrieves the previous
+# model R² so subtraction calculates the incremental explained variance
+# AIC and BIC penalize complexity (lower is better); adjusted R² also
+# accounts for predictor count (higher is better)
+comparison_table <- cbind(
+  Model = mods,
+  glances,
+  tests
+) |>
+  mutate(
+    Delta.R2 = r.squared - lag(r.squared),
+    # RMSE: square the residuals, average them, and take the square root
+    # It measures the typical in-sample prediction error in AUQ units
+    # RMSE divides by sample size, unlike residual SD (sigma)
+    RMSE = c(
+      sqrt(mean(residuals(mod0)^2)),
+      sqrt(mean(residuals(mod1)^2)),
+      sqrt(mean(residuals(mod2)^2)),
+      sqrt(mean(residuals(mod3)^2))
+    )
+  )
+
+```
+
+### Overall model performance
+
+```{r}
+# Format p-values consistently.
+format_p <- function(x) {
+  ifelse(is.na(x), "—",
+         ifelse(x < .001, "< .001", sprintf("%.3f", x)))
+}
+
+comparison_table |>
+  select(Model, AIC, BIC, r.squared, adj.r.squared, Delta.R2, RMSE,
+         Residual.df, Nested.df, Nested.denominator.df, Nested.F.stat, Nested.p.value) |>
+  gt() |>
+  tab_caption("Table 7. Overall fit and incremental comparisons of the four nested regression models.") |>
+  cols_label(
+    Model = "Model",
+    r.squared = "R²",
+    adj.r.squared = "Adjusted R²",
+    Delta.R2 = "Change in R²",
+    RMSE = "RMSE",
+    Residual.df = "Model residual df",
+    Nested.df = "Nested numerator df",
+    Nested.denominator.df = "Nested denominator df",
+    Nested.F.stat = "Nested F",
+    Nested.p.value = "Nested p"
+  ) |>
+  fmt_number(
+    columns = c(AIC, BIC, r.squared, adj.r.squared,
+                Delta.R2, RMSE, Nested.F.stat),
+    decimals = 3
+  ) |>
+  fmt(columns = Nested.p.value, fns = format_p) |>
+  sub_missing(
+    columns = c(Delta.R2, Nested.df, Nested.denominator.df, Nested.F.stat),
+    missing_text = "_"
+  )
+```
+
+### Incremental contribution of predictor blocks
+
+The four models were compared in a single nested-model ANOVA, using Model 3's residual variance and residual degrees of freedom for all three F-tests. Adding age and sex to the intercept-only model explained an additional `r sprintf("%.1f", 100 * comparison_table$Delta.R2[2])`% of the variance in baseline craving but did not significantly improve model fit, *F*(`r tests$Nested.df[2]`, `r tests$Nested.denominator.df[2]`) = `r sprintf("%.2f", tests$Nested.F.stat[2])`, *p* `r ifelse(tests$Nested.p.value[2] < .001, "< .001", paste0("= ", format_p(tests$Nested.p.value[2])))`, ΔR² = `r sprintf("%.3f", comparison_table$Delta.R2[2])`. Adding the four drinking motives in Model 2 explained an additional `r sprintf("%.1f", 100 * comparison_table$Delta.R2[3])`% of the variance beyond demographic characteristics and significantly improved model fit, *F*(`r tests$Nested.df[3]`, `r tests$Nested.denominator.df[3]`) = `r sprintf("%.2f", tests$Nested.F.stat[3])`, *p* `r ifelse(tests$Nested.p.value[3] < .001, "< .001", paste0("= ", format_p(tests$Nested.p.value[3])))`, ΔR² = `r sprintf("%.3f", comparison_table$Delta.R2[3])`. Adding AUDIT in Model 3 explained a further `r sprintf("%.1f", 100 * comparison_table$Delta.R2[4])`% of the variance beyond demographics and drinking motives, although this improvement was not statistically significant, *F*(`r tests$Nested.df[4]`, `r tests$Nested.denominator.df[4]`) = `r sprintf("%.2f", tests$Nested.F.stat[4])`, *p* `r ifelse(tests$Nested.p.value[4] < .001, "< .001", paste0("= ", format_p(tests$Nested.p.value[4])))`, ΔR² = `r sprintf("%.3f", comparison_table$Delta.R2[4])`. Overall, drinking motives accounted for the largest incremental contribution to explained variance within the specified model sequence, whereas demographic characteristics and hazardous drinking severity provided comparatively smaller contributions. 
+
+RMSE decreased from `r sprintf("%.3f", comparison_table$RMSE[1])` AUQ points in the null model to `r sprintf("%.3f", comparison_table$RMSE[2])` in Model 1, `r sprintf("%.3f", comparison_table$RMSE[3])` in Model 2, and `r sprintf("%.3f", comparison_table$RMSE[4])` in Model 3. The largest reduction in in-sample prediction error occurred when drinking motives were added, whereas the additional reduction after including AUDIT was modest.
+
+Adjusted R² was negative in Model 1 (`r sprintf("%.3f", comparison_table$adj.r.squared[2])`), indicating that the improvement in model fit associated with adding age and sex was insufficient to offset the penalty for including additional predictors. Adjusted R² increased to `r sprintf("%.3f", comparison_table$adj.r.squared[3])` in Model 2 and `r sprintf("%.3f", comparison_table$adj.r.squared[4])` in Model 3, suggesting that the addition of drinking motives and, to a lesser extent, AUDIT improved explanatory performance after accounting for model complexity.
+
+Model 3 had the lowest AIC (`r sprintf("%.3f", glance3$AIC)`) and highest adjusted R² (`r sprintf("%.3f", glance3$adj.r.squared)`), whereas Model 2 had a slightly lower BIC (`r sprintf("%.3f", glance2$BIC)` versus `r sprintf("%.3f", glance3$BIC)`), and the null model had the lowest BIC overall (`r sprintf("%.3f", glance0$BIC)`). The discrepancy between AIC and BIC reflects their different penalties for model complexity, with BIC imposing a stronger penalty for additional parameters in the present sample. However, the small differences in AIC (ΔAIC = `r sprintf("%.3f", abs(glance2$AIC - glance3$AIC))`) and BIC (ΔBIC = `r sprintf("%.3f", abs(glance2$BIC - glance3$BIC))`) between Models 2 and 3 suggest that neither model is clearly preferred based on these criteria alone. Although Model 2 provides a more parsimonious representation of the data, Model 3 was retained because the primary research question concerns whether drinking motives explain additional variance in craving in a heavier drinking sample. 
+
+### Supplementary comparison: Incremental contribution of drinking motives beyond demographics and AUDIT
+
+The original sequence of nested models evaluates whether hazardous drinking severity (AUDIT) explains additional variance in craving after accounting for demographic characteristics and drinking motives. However, because drinking motives were entered before AUDIT, this sequence does not directly test whether drinking motives explain additional variance beyond hazardous drinking severity. To address this question, a supplementary reduced model containing age, sex, and AUDIT was compared with Model 3, which contains these same predictors alongside the four drinking motives. Because the only difference between these models is the inclusion of drinking motives, this comparison isolates their collective contribution to explained variance in craving after accounting for demographics and hazardous drinking severity. 
+
+```{r}
+# Fit a reduced model with age, sex and AUDIT, but no drinking motives
+mod_severity <- lm(
+  auq_tot0 ~ age + sex + audit_tot,
+  data = alc_model
+)
+
+# A partial F-test compares the reduced model to the full model.
+# The null hypothesis is that all four motive coefficients equal zero,
+# conditional on age, sex and AUDIT. A small p-value provides evidence
+# against that joint null hypothesis, not evidence that every motive matters.
+severity_test <- anova(mod_severity, mod3)
+
+# Extract the same fit measures used in the primary comparison table.
+severity_glance <- broom::glance(mod_severity)
+full_glance <- broom::glance(mod3)
+
+# The increase in R² is the proportion of total observed craving variance
+# additionally accounted for by the four motive predictors as a block.
+severity_delta_r2 <- full_glance$r.squared - severity_glance$r.squared
+
+# Combine fit measures and the nested test into a compact table.
+severity_comparison <- bind_rows(severity_glance, full_glance) |>
+  mutate(
+    Model = c("Age, sex and AUDIT", "Add four drinking motives (M3)"),
+    Delta.R2 = c(NA_real_, severity_delta_r2),
+    Nested.df = c(NA_real_, severity_test$Df[2]),
+    Nested.F.stat = c(NA_real_, severity_test$F[2]),
+    Nested.p.value = c(NA_real_, severity_test$`Pr(>F)`[2])
+  )
+
+severity_comparison |>
+  select(Model, AIC, BIC, r.squared, adj.r.squared, Delta.R2,
+         df.residual, Nested.df, Nested.F.stat, Nested.p.value) |>
+  gt() |>
+  tab_caption("Table 8. Nested comparison of the severity-adjusted reduced and full models.") |>
+  cols_label(r.squared = "R²", adj.r.squared = "Adjusted R²",
+             Delta.R2 = "Change in R²", df.residual = "Residual df",
+             Nested.df = "Nested df", Nested.F.stat = "Nested F",
+             Nested.p.value = "Nested p") |>
+  fmt_number(columns = c(AIC, BIC, r.squared, adj.r.squared,
+                         Delta.R2, Nested.F.stat), decimals = 3) |>
+  fmt(columns = Nested.p.value, fns = format_p) |>
+  sub_missing(missing_text = "—")
+```
+
+The reduced model containing age, sex and AUDIT accounted for `r sprintf("%.1f", 100 * severity_glance$r.squared)`% of the observed variance in craving. Adding the four motives increased R² to `r sprintf("%.1f", 100 * full_glance$r.squared)`%, an additional `r sprintf("%.1f", 100*severity_delta_r2)` percentage points, F(`r severity_test$Df[2]`, `r severity_test$Res.Df[2]`) = `r sprintf("%.2f", severity_test$F[2])`, p `r ifelse(severity_test[["Pr(>F)"]][2] < .001, "< .001", paste0("= ", format_p(severity_test[["Pr(>F)"]][2])))`. Thus, the motives collectively explained additional craving variability even after accounting for hazardous drinking severity. By contrast, adding AUDIT after demographics and motives explained only `r sprintf("%.1f", 100 * comparison_table$Delta.R2[4])` additional percentage points and did not meet the conventional .05 significance threshold. 
+
+## Regression diagnostics and sensitivity analyses
+
+### Assessment of regression assumptions
+
+#### Model evaluated
+
+Model 3 was selected for diagnostic assessment. This fully adjusted model included baseline alcohol craving (AUQ) as the outcome and age, biological sex, the four drinking motives (coping, enhancement, social, and conformity), and hazardous drinking severity (AUDIT) as predictors.
+
+```{r}
+# Select Model 3 for diagnostic assessment
+chosen_model <- "mod3"
+selected_model <- mod3
+
+# Extract Model 3's fit statistics
+selected_row <- comparison_table |> slice(4)
+selected_name <- selected_row$Model
+
+# Display fit statistics for the selected model
+selected_row |>
+  select(Model, AIC, BIC, r.squared, adj.r.squared,
+         Delta.R2, RMSE, df.residual, Nested.df,
+         Nested.F.stat, Nested.p.value) |>
+  gt() |>
+  tab_caption("Table 9. Fit statistics for Model 3.") |>
+  cols_label(
+    r.squared = "R²",
+    adj.r.squared = "Adjusted R²",
+    Delta.R2 = "ΔR²",
+    df.residual = "Residual df",
+    Nested.df = "Nested df",
+    Nested.F.stat = "Nested F",
+    Nested.p.value = "Nested p"
+  ) |>
+  fmt_number(
+    columns = c(AIC, BIC, r.squared, adj.r.squared,
+                Delta.R2, RMSE, Nested.F.stat),
+    decimals = 3
+  ) |>
+  fmt(columns = Nested.p.value, fns = format_p)
+```
+
+#### Linearity, normality and constant variance
+
+```{r}
+#| label: fig-regression-diagnostics
+#| fig-cap: "Regression diagnostic plots for Model 3."
+
+# Residuals vs fitted: assess linearity
+# Normal Q-Q: assess residual normality
+# Scale-location: assess constant residual variance
+# Residuals vs leverage: identify potentially influential observations
+
+# Arrange diagnostic plots in a 2 × 2 grid
+par(mfrow = c(2, 2))
+
+# Generate regression diagnostic plots
+plot(selected_model)
+
+# Restore the single-plot layout
+par(mfrow = c(1, 1))
+```
+
+```{r}
+# Assess residual normality
+normality_result <- check_normality(selected_model)
+
+
+# Assess constant residual variance
+heteroscedasticity_result <- check_heteroscedasticity(selected_model)
+
+```
+
+#### Collinearity
+
+```{r}
+# Assess multicollinearity using variance inflation factors (VIFs)
+collinearity_result <- check_collinearity(selected_model)
+
+```
+
+#### Influential observations / outliers
+
+```{r}
+#| label: fig-cooks-distance
+#| fig-cap: "Cook's distance by analytic row; the dashed line marks the 4/N screening threshold."
+
+# Calculate Cook's distance for each observation
+cook <- cooks.distance(selected_model)
+
+# Plot Cook's distance
+plot(cook, type = "h",
+     xlab = "Analytic row",
+     ylab = "Cook's distance")
+
+# Add the screening threshold for potentially influential observations
+abline(h = 4 / n, col = "red", lty = 2)
+```
+
+```{r}
+# Identify observations exceeding the Cook's distance threshold
+data.frame(
+  Row = seq_len(n),
+  Cooks_D = cook,
+  Leverage = hatvalues(selected_model),
+  Std_residual = rstandard(selected_model)
+) |>
+  filter(Cooks_D > 4 / n) |>
+  gt() |>
+  tab_caption("Table 10. Observations exceeding the Cook's distance screening threshold.") |>
+  fmt_number(
+    columns = c(Cooks_D, Leverage, Std_residual),
+    decimals = 3
+  )
+```
+
+#### Sensitivity analysis: potentially influential observations
+
+Cook's distance measures how much the fitted regression model changes when an individual observation is removed. Observations may be influential because they have unusual predictor values, large residuals, or a combination of both. A commonly used screening threshold is 4/N, where N is the number of observations included in the model. Exceeding this threshold does not necessarily indicate invalid data. Therefore, a sensitivity analysis was conducted to determine whether the findings remained consistent after temporarily excluding potentially influential observations.
+
+```{r}
+# Calculate Cook's distance for Model 3
+cook_full <- cooks.distance(mod3)
+
+# Calculate the screening threshold
+cook_cutoff <- 4 / nobs(mod3)
+
+# Identify observations exceeding the threshold
+influential <- which(cook_full > cook_cutoff)
+
+# Create a sensitivity dataset excluding flagged observations
+alc_sensitivity <- alc_model |>
+  filter(!(row_number() %in% influential))
+```
+
+Using a Cook's distance screening threshold of `r sprintf("%.3f", cook_cutoff)`, `r length(influential)` potentially influential observations were identified. Temporarily excluding these observations reduced the analytic sample from `r nobs(mod3)` to `r nrow(alc_sensitivity)` participants.
+
+```{r}
+# Refit the original models using the sensitivity sample
+mod0_sensitivity <- lm(formula(mod0), data = alc_sensitivity)
+mod1_sensitivity <- lm(formula(mod1), data = alc_sensitivity)
+mod2_sensitivity <- lm(formula(mod2), data = alc_sensitivity)
+mod3_sensitivity <- lm(formula(mod3), data = alc_sensitivity)
+
+# Refit the supplementary reduced model
+mod_severity_sensitivity <- lm(
+  formula(mod_severity),
+  data = alc_sensitivity
+)
+```
+
+The regression models were refitted using the same predictor specifications and original mean-centering constants. This allowed the sensitivity of the findings to the exclusion of flagged observations to be examined without changing the model specifications.
+
+##### Sensitivity of individual regression coefficients
+
+```{r}
+# Extract Model 3 coefficients from both samples
+sensitivity_coefficients <- bind_rows(
+  tidy(mod3, conf.int = TRUE) |>
+    mutate(Sample = "Full sample"),
+
+  tidy(mod3_sensitivity, conf.int = TRUE) |>
+    mutate(Sample = "Sensitivity sample")
+) |>
+  filter(term %in% c("coping", "enhancement", "social",
+                     "conformity", "audit_tot")) |>
+  arrange(term, Sample)
+
+# Compare coefficient estimates across samples
+sensitivity_coefficients |>
+  select(term, Sample, estimate, conf.low, conf.high, p.value) |>
+  mutate(
+    term = recode(
+      term,
+      coping = "Coping",
+      enhancement = "Enhancement",
+      social = "Social",
+      conformity = "Conformity",
+      audit_tot = "AUDIT"
+    )
+  ) |>
+  gt(groupname_col = "term") |>
+  tab_caption("Table 11. Comparison of Model 3 regression coefficients before and after excluding potentially influential observations.") |>
+  cols_label(
+    estimate = "Estimate (b)",
+    conf.low = "95% CI lower",
+    conf.high = "95% CI upper",
+    p.value = "p"
+  ) |>
+  fmt_number(
+    columns = c(estimate, conf.low, conf.high),
+    decimals = 3
+  ) |>
+  fmt(columns = p.value, fns = format_p) |>
+  tab_source_note(
+    paste0(
+      "Full sample N = ", nobs(mod3),
+      "; sensitivity sample N = ", nobs(mod3_sensitivity),
+      ". Estimates are unstandardized regression coefficients adjusted for age, biological sex, and all remaining predictors in Model 3."
+    )
+  )
+```
+
+Table 11 compares the magnitude, direction, and uncertainty of the individual regression coefficients in Model 3 before and after excluding potentially influential observations. Consistency in coefficient estimates across the two samples provides evidence that the observed associations are not strongly dependent on the flagged observations.
+
+The positive association between coping motives and baseline craving became stronger after excluding potentially influential observations, with the coefficient increasing from `r sprintf("%.3f", coef(mod3)["coping"])` to `r sprintf("%.3f", coef(mod3_sensitivity)["coping"])`. The enhancement coefficient remained relatively stable, changing from `r sprintf("%.3f", coef(mod3)["enhancement"])` to `r sprintf("%.3f", coef(mod3_sensitivity)["enhancement"])`. Both associations remained statistically significant, providing support for the robustness of the positive associations between internally focused drinking motives and baseline craving.
+
+In contrast, the negative association between social motives and craving decreased in magnitude from `r sprintf("%.3f", coef(mod3)["social"])` to `r sprintf("%.3f", coef(mod3_sensitivity)["social"])`. Although the direction of the association remained negative, its confidence interval widened and included zero in the sensitivity sample. This suggests that the estimated association was more sensitive to the inclusion of potentially influential observations and should therefore be interpreted cautiously.
+
+The conformity coefficient decreased from `r sprintf("%.3f", coef(mod3)["conformity"])` to `r sprintf("%.3f", coef(mod3_sensitivity)["conformity"])`, whereas the AUDIT coefficient remained relatively unchanged, moving from `r sprintf("%.3f", coef(mod3)["audit_tot"])` to `r sprintf("%.3f", coef(mod3_sensitivity)["audit_tot"])`. Confidence intervals for both predictors included zero in both samples, indicating continued uncertainty regarding their unique associations with baseline craving.
+
+Overall, the sensitivity analysis provides greater confidence in the positive associations of coping and enhancement motives with craving, while highlighting the need for greater caution when interpreting the social and conformity motive coefficients.
+
+##### Sensitivity of nested-model comparisons
+
+```{r}
+# Repeat nested-model comparisons in the sensitivity sample
+tests_sensitivity <- anova(mod0_sensitivity, mod1_sensitivity,
+                           mod2_sensitivity, mod3_sensitivity)
+
+# Test the contribution of drinking motives beyond AUDIT
+severity_test_sensitivity <- anova(mod_severity_sensitivity,
+                                   mod3_sensitivity)
+
+# Calculate additional variance explained by drinking motives
+motives_delta <- summary(mod2_sensitivity)$r.squared -
+  summary(mod1_sensitivity)$r.squared
+
+# Calculate additional variance explained by AUDIT
+audit_delta <- summary(mod3_sensitivity)$r.squared -
+  summary(mod2_sensitivity)$r.squared
+
+# Calculate additional variance explained by motives beyond AUDIT
+severity_delta <- summary(mod3_sensitivity)$r.squared -
+  summary(mod_severity_sensitivity)$r.squared
+
+# Extract p-values for inline reporting
+motives_p <- tests_sensitivity[["Pr(>F)"]][3]
+audit_p <- tests_sensitivity[["Pr(>F)"]][4]
+severity_p <- severity_test_sensitivity[["Pr(>F)"]][2]
+```
+
+The nested-model comparisons were repeated after excluding potentially influential observations to assess whether the incremental contributions of drinking motives and hazardous drinking severity were robust to changes in the analytic sample.
+
+Drinking motives continued to significantly improve model fit beyond demographic characteristics, with the additional variance explained increasing from `r sprintf("%.1f", 100 * comparison_table$Delta.R2[3])`% in the full sample to `r sprintf("%.1f", 100 * motives_delta)`% in the sensitivity sample, *F*(`r tests_sensitivity$Df[3]`, `r df.residual(mod3_sensitivity)`) = `r sprintf("%.2f", tests_sensitivity$F[3])`, *p* `r ifelse(motives_p < .001, "< .001", paste0("= ", format_p(motives_p)))`.
+
+The incremental contribution of AUDIT beyond demographic characteristics and drinking motives remained relatively unchanged, explaining an additional `r sprintf("%.1f", 100 * comparison_table$Delta.R2[4])`% of the variance in the full sample and `r sprintf("%.1f", 100 * audit_delta)`% in the sensitivity sample. Adding AUDIT did not significantly improve model fit in the sensitivity sample, *F*(`r tests_sensitivity$Df[4]`, `r df.residual(mod3_sensitivity)`) = `r sprintf("%.2f", tests_sensitivity$F[4])`, *p* = `r format_p(audit_p)`.
+
+Finally, drinking motives continued to explain significant additional variance in baseline craving after accounting for demographics and AUDIT. Their incremental contribution increased from `r sprintf("%.1f", 100 * (summary(mod3)$r.squared - summary(mod_severity)$r.squared))`% in the full sample to `r sprintf("%.1f", 100 * severity_delta)`% in the sensitivity sample, *F*(`r severity_test_sensitivity$Df[2]`, `r df.residual(mod3_sensitivity)`) = `r sprintf("%.2f", severity_test_sensitivity$F[2])`, *p* = `r format_p(severity_p)`.
+
+Overall, the substantive conclusions of all three nested-model comparisons remained consistent after excluding potentially influential observations. This suggests that the collective contribution of drinking motives to baseline craving, particularly after accounting for hazardous drinking severity, was not strongly dependent on the flagged observations. Although the incremental variance explained by drinking motives increased in the sensitivity sample, this should not be interpreted as evidence of superior model performance because the models were estimated using different samples.
+
+### Summary of diagnostic findings
+
+The residual-versus-fitted plot showed modest curvature but no pronounced systematic pattern. The Q–Q plot was approximately linear, with modest tail departures; the normality check did not detect a statistically significant departure (p = `r sprintf("%.3f", as.numeric(normality_result)[1])`). The scale-location plot suggested modest variation in spread, but the heteroscedasticity check did not detect unequal error variance (p = `r sprintf("%.3f", as.numeric(heteroscedasticity_result)[1])`). Variance inflation factors ranged from `r sprintf("%.2f", min(collinearity_result$VIF))` to `r sprintf("%.2f", max(collinearity_result$VIF))`, indicating little evidence of problematic multicollinearity. `r length(influential)` observations exceeded the Cook's distance screening threshold; the largest value was `r sprintf("%.3f", max(cook_full))`. As described above, the sensitivity analysis supported the main block-level conclusions, although the adjusted association for social motives was less robust. Independence is supported by the use of one record per participant, assuming participants were independently sampled. The modest sample limits the sensitivity of diagnostic tests, so these results support the reasonableness of the model rather than demonstrating that all assumptions hold exactly.
+
+## Final model and substantive findings
+
+### Model selection
+
+Model 3 was selected as the primary explanatory model because it directly addresses the research question of whether drinking motives are associated with baseline alcohol craving after accounting for demographic characteristics and hazardous drinking severity. Among the candidate models, Model 3 had the lowest AIC (`r sprintf("%.3f", glance3$AIC)`), lowest in-sample RMSE (`r sprintf("%.3f", selected_row$RMSE)`), and highest adjusted R² (`r sprintf("%.3f", glance3$adj.r.squared)`). Regression diagnostics did not reveal substantial assumption violations that warranted modifying the model.
+
+Although Model 2 had a slightly lower BIC and adding AUDIT did not significantly improve model fit, AUDIT was retained because accounting for hazardous drinking severity was central to the research question. Model selection was therefore informed by statistical performance, model assumptions, and the substantive objectives of the analysis.
+
+### Unstandardized regression coefficients
+
+```{r}
+# Extract Model 3 regression coefficients and 95% confidence intervals
+coefficient_results <- tidy(mod3, conf.int = TRUE)
+
+# Present the regression coefficients in a formatted table
+coefficient_results |>
+  select(term, estimate, std.error, conf.low,
+         conf.high, statistic, p.value) |>
+  mutate(term = recode(
+    term,
+    "(Intercept)" = "Intercept",
+    age = "Age",
+    sex2 = "Female (ref. Male)",
+    coping = "Coping",
+    enhancement = "Enhancement",
+    social = "Social",
+    conformity = "Conformity",
+    audit_tot = "AUDIT"
+  )) |>
+  gt() |>
+  tab_caption("Table 12. Unstandardized regression coefficients and 95% confidence intervals for Model 3.") |>
+  cols_label(
+    term = "Predictor",
+    estimate = "Estimate (b)",
+    std.error = "SE",
+    conf.low = "95% CI lower",
+    conf.high = "95% CI upper",
+    statistic = "t",
+    p.value = "p"
+  ) |>
+  fmt_number(
+    columns = c(estimate, std.error, conf.low,
+                conf.high, statistic),
+    decimals = 3
+  ) |>
+  fmt(columns = p.value, fns = format_p) |>
+  tab_source_note(
+    "All continuous predictors were mean-centered. The intercept represents predicted mean baseline craving for males at the sample means of all continuous predictors. Each regression coefficient represents the estimated difference in mean AUQ associated with a one-unit difference in the corresponding predictor, holding all other predictors constant."
+  )
+```
+
+
+### Associations with baseline craving
+
+#### Intercept
+
+The intercept was `r sprintf("%.3f", coef(mod3)[1])` (95% CI [`r sprintf("%.3f", confint(mod3)[1, 1])`, `r sprintf("%.3f", confint(mod3)[1, 2])`]). Because continuous predictors were mean-centered, this represents the predicted mean baseline AUQ score for a male participant at the sample means of age, all four drinking motives, and AUDIT.
+
+#### Coping motives
+
+Holding age, biological sex, AUDIT, and the remaining drinking motives constant, a one-point higher coping motive score was associated with a `r sprintf("%.3f", coef(mod3)["coping"])`-point increase in predicted mean baseline AUQ (95% CI [`r sprintf("%.3f", confint(mod3)["coping", 1])`, `r sprintf("%.3f", confint(mod3)["coping", 2])`], *p* = `r format_p(coefficient_results |> filter(term == "coping") |> pull(p.value))`). This finding supports the hypothesis that greater endorsement of drinking to alleviate negative emotional experiences is associated with greater baseline alcohol craving.
+
+#### Enhancement motives
+
+A one-point higher enhancement motive score was associated with a `r sprintf("%.3f", coef(mod3)["enhancement"])`-point increase in predicted mean baseline AUQ, holding all other predictors constant (95% CI [`r sprintf("%.3f", confint(mod3)["enhancement", 1])`, `r sprintf("%.3f", confint(mod3)["enhancement", 2])`], *p* = `r format_p(coefficient_results |> filter(term == "enhancement") |> pull(p.value))`). This finding supports the hypothesis that greater endorsement of drinking to enhance positive emotional experiences is associated with greater baseline alcohol craving.
+
+#### Social motives
+
+A one-point higher social motive score was associated with a `r sprintf("%.3f", abs(coef(mod3)["social"]))`-point decrease in predicted mean baseline AUQ, holding all other predictors constant (95% CI [`r sprintf("%.3f", confint(mod3)["social", 1])`, `r sprintf("%.3f", confint(mod3)["social", 2])`], *p* = `r format_p(coefficient_results |> filter(term == "social") |> pull(p.value))`).
+
+Although this association was statistically significant in the primary analysis, its magnitude decreased and its confidence interval included zero following the exclusion of potentially influential observations. Furthermore, the weak unadjusted correlation between social motives and craving (*r* = `r sprintf("%.2f", correlations["auq_tot0", "social"])`) suggests that the negative association became more pronounced after accounting for the other predictors. This may reflect shared variance among the drinking motives, although a specific suppression mechanism cannot be established from the present analysis. Consequently, the negative adjusted association should be interpreted cautiously and should not be considered evidence that social drinking motives protect against alcohol craving.
+
+#### Conformity motives
+
+A one-point higher conformity motive score was associated with an estimated `r sprintf("%.3f", coef(mod3)["conformity"])`-point increase in predicted mean baseline AUQ (95% CI [`r sprintf("%.3f", confint(mod3)["conformity", 1])`, `r sprintf("%.3f", confint(mod3)["conformity", 2])`], *p* = `r format_p(coefficient_results |> filter(term == "conformity") |> pull(p.value))`). However, the confidence interval included zero, indicating uncertainty regarding the unique association between conformity motives and baseline craving.
+
+#### Hazardous drinking severity
+
+After accounting for demographic characteristics and drinking motives, each additional AUDIT point was associated with an estimated `r sprintf("%.3f", coef(mod3)["audit_tot"])`-point increase in predicted mean baseline AUQ (95% CI [`r sprintf("%.3f", confint(mod3)["audit_tot", 1])`, `r sprintf("%.3f", confint(mod3)["audit_tot", 2])`], *p* = `r format_p(coefficient_results |> filter(term == "audit_tot") |> pull(p.value))`). Although the estimated association was positive, the confidence interval included zero. Therefore, the evidence for a unique association between hazardous drinking severity and baseline craving was limited after accounting for drinking motives.
+
+#### Demographic characteristics
+
+Each additional year of age was associated with an estimated `r sprintf("%.3f", coef(mod3)["age"])`-point increase in predicted mean baseline AUQ (95% CI [`r sprintf("%.3f", confint(mod3)["age", 1])`, `r sprintf("%.3f", confint(mod3)["age", 2])`], *p* = `r format_p(coefficient_results |> filter(term == "age") |> pull(p.value))`).
+
+Females had an estimated `r sprintf("%.3f", abs(coef(mod3)["sex2"]))`-point lower predicted mean baseline AUQ than males, holding all continuous predictors constant (95% CI [`r sprintf("%.3f", confint(mod3)["sex2", 1])`, `r sprintf("%.3f", confint(mod3)["sex2", 2])`], *p* = `r format_p(coefficient_results |> filter(term == "sex2") |> pull(p.value))`).
+
+The confidence intervals for both demographic predictors included zero, indicating non-significance.
+
+### Overall model fit
+
+Model 3 explained `r sprintf("%.1f", 100 * glance3$r.squared)`% of the observed variance in baseline alcohol craving. After accounting for model complexity, the adjusted R² was `r sprintf("%.3f", glance3$adj.r.squared)`. The in-sample RMSE was `r sprintf("%.3f", selected_row$RMSE)` AUQ points, representing the root mean squared discrepancy between observed and predicted craving scores.
+
+The overall regression model was statistically significant, *F*(`r glance3$df`, `r glance3$df.residual`) = `r sprintf("%.2f", glance3$statistic)`, *p* `r ifelse(glance3$p.value < .001, "< .001", paste0("= ", format_p(glance3$p.value)))`, indicating that the included predictors collectively explained significantly more variance in baseline craving than the intercept-only model. However, these statistics describe model performance within the observed sample and do not establish predictive accuracy in new participants.
+
+### Summary of principal findings
+
+The primary finding was that drinking motives collectively explained an additional `r sprintf("%.1f", 100 * severity_delta_r2)`% of the variance in baseline alcohol craving after accounting for demographic characteristics and hazardous drinking severity. In contrast, AUDIT explained only an additional `r sprintf("%.1f", 100 * comparison_table$Delta.R2[4])`% of the variance after accounting for demographics and drinking motives, and this incremental contribution was not statistically significant.
+
+At the individual predictor level, coping and enhancement motives showed positive adjusted associations with craving that remained evident in the sensitivity analysis. These findings were consistent with the theoretical expectation that internally focused drinking motives would be positively associated with craving. Social motives demonstrated a negative adjusted association, although this finding was sensitive to potentially influential observations. Evidence for unique associations involving conformity motives, AUDIT, age, and biological sex was less conclusive.
+
+Collectively, these findings suggest that assessing individuals' reasons for drinking may provide additional information about baseline alcohol craving beyond hazardous drinking severity alone. However, individual coefficient tests were exploratory, and the cross-sectional design precludes causal interpretations.
+
+
+### Explained variance and adjusted predictions
+
+```{r}
+#| label: fig-explained-variance
+#| fig-cap: "Cumulative proportion of variance in baseline alcohol craving explained by the four nested regression models. All models were estimated using the same complete-case sample."
+
+# Display cumulative explained variance across the four models
+comparison_table |>
+  mutate(Model = factor(Model, levels = mods)) |>
+  ggplot(aes(x = Model, y = r.squared)) +
+  geom_col(width = 0.65, fill = "grey45") +
+  geom_text(
+    aes(label = sprintf("%.3f", r.squared)),
+    vjust = -0.4
+  ) +
+  scale_y_continuous(
+    limits = c(0, 1),
+    breaks = seq(0, 1, by = 0.2)
+  ) +
+  labs(
+    title = "Cumulative variance explained across nested models",
+    x = NULL,
+    y = expression(R^2)
+  ) +
+  theme_classic() +
+  theme(
+    axis.text.x = element_text(angle = 15, hjust = 1)
+  )
+```
+
+Figure 6 illustrates the cumulative proportion of variance in baseline craving explained by each successive regression model. The largest increase in explained variance occurred when the four drinking motives were added to the demographic model, increasing R² from `r sprintf("%.3f", glance1$r.squared)` to `r sprintf("%.3f", glance2$r.squared)`. Adding AUDIT produced a comparatively smaller increase to `r sprintf("%.3f", glance3$r.squared)`.
+
+```{r}
+#| label: fig-motives-adjusted
+#| fig-cap: "Adjusted associations between the four drinking motives and baseline alcohol craving in Model 3. Shaded bands represent 95% confidence intervals for the predicted conditional means. All remaining continuous predictors were held at their sample means, and biological sex was held at its reference category (male)."
+#| fig-width: 8
+#| fig-height: 6
+
+# Generate adjusted predictions for coping motives
+pred_coping <- ggpredict(
+  mod3, terms = "coping [all]",
+  typical = "mean", condition = c(sex = "1")
+) |>
+  as.data.frame() |>
+  mutate(
+    x = x + centering_means[["coping"]],
+    Motive = "Coping"
+  )
+
+# Generate adjusted predictions for enhancement motives
+pred_enhancement <- ggpredict(
+  mod3, terms = "enhancement [all]",
+  typical = "mean", condition = c(sex = "1")
+) |>
+  as.data.frame() |>
+  mutate(
+    x = x + centering_means[["enhancement"]],
+    Motive = "Enhancement"
+  )
+
+# Generate adjusted predictions for social motives
+pred_social <- ggpredict(
+  mod3, terms = "social [all]",
+  typical = "mean", condition = c(sex = "1")
+) |>
+  as.data.frame() |>
+  mutate(
+    x = x + centering_means[["social"]],
+    Motive = "Social"
+  )
+
+# Generate adjusted predictions for conformity motives
+pred_conformity <- ggpredict(
+  mod3, terms = "conformity [all]",
+  typical = "mean", condition = c(sex = "1")
+) |>
+  as.data.frame() |>
+  mutate(
+    x = x + centering_means[["conformity"]],
+    Motive = "Conformity"
+  )
+
+# Combine predictions into one dataset
+pred_motives <- bind_rows(
+  pred_coping,
+  pred_enhancement,
+  pred_social,
+  pred_conformity
+) |>
+  mutate(
+    Motive = factor(
+      Motive,
+      levels = c("Coping", "Enhancement",
+                 "Social", "Conformity")
+    )
+  )
+
+# Display adjusted predictions in four panels
+ggplot(pred_motives, aes(x = x, y = predicted)) +
+  geom_ribbon(
+    aes(ymin = conf.low, ymax = conf.high),
+    fill = "grey60",
+    alpha = 0.3
+  ) +
+  geom_line(linewidth = 1.1, color = "#27638A") +
+  facet_wrap(~ Motive, ncol = 2) +
+  scale_x_continuous(breaks = 1:5) +
+  coord_cartesian(xlim = c(1, 5)) +
+  labs(
+    title = "Adjusted associations of drinking motives with craving",
+    x = "Drinking motive score",
+    y = "Predicted baseline AUQ score"
+  ) +
+  theme_classic(base_size = 12) +
+  theme(
+    strip.background = element_blank(),
+    strip.text = element_text(face = "bold"),
+    plot.title = element_text(face = "bold")
+  )
+```
+
+Figure 7 illustrates the adjusted associations between each drinking motive and baseline alcohol craving in Model 3. Age, AUDIT, and the remaining drinking motives were held at their sample means, with biological sex held at its reference category (male). 
+
+Coping (*p* = `r format_p(coefficient_results$p.value[coefficient_results$term == "coping"])`) and enhancement (*p* = `r format_p(coefficient_results$p.value[coefficient_results$term == "enhancement"])`) motives showed statistically significant positive associations with craving, consistent with the hypothesized role of internally focused drinking motives. Social motives showed a statistically significant negative association (*p* = `r format_p(coefficient_results$p.value[coefficient_results$term == "social"])`), although this finding was less robust in the sensitivity analysis. Conformity motives showed a positive but statistically nonsignificant association (*p* = `r format_p(coefficient_results$p.value[coefficient_results$term == "conformity"])`).
+
+The shaded bands represent 95% confidence intervals for predicted mean craving rather than individual craving scores. Wider bands indicate greater estimation uncertainty, particularly at the extremes of the observed predictor ranges.
+
+# Discussion
+## Interpretation of findings
+
+The present study examined whether drinking motives explained individual differences in baseline alcohol craving beyond demographic characteristics and hazardous drinking severity among heavy social drinkers. Drinking motives collectively accounted for an additional `r sprintf("%.1f", 100 * comparison_table$Delta.R2[3])`% of the variance in craving beyond demographics and `r sprintf("%.1f", 100 * (summary(mod3)$r.squared - summary(mod_severity)$r.squared))`% beyond demographics and AUDIT. In contrast, AUDIT did not significantly improve model fit after accounting for drinking motives. These findings suggest that understanding why individuals drink may provide information about craving beyond conventional measures of hazardous drinking severity.
+
+The positive adjusted associations of coping and enhancement motives with craving are consistent with the motivational model of alcohol use (Cooper, 1994). Although these motives reflect different reinforcement processes, both involve drinking to modify internal emotional experiences. Cousijn et al. (2014) similarly reported positive correlations between pre-task alcohol craving and both coping (*r* = .52) and enhancement (*r* = .42) motives. Moreover, in a 21-day ecological momentary assessment (EMA) study of 403 drinkers, Waddell et al. (2021) found that individuals endorsing higher coping and enhancement motives experienced greater craving during non-drinking moments. Their analyses also suggested that coping motives amplified the association between momentary negative affect and craving. Collectively, these findings suggest that internally focused drinking motives may be particularly relevant to craving across laboratory and naturalistic settings. However, the present analysis did not directly assess affect regulation or reinforcement mechanisms.
+
+The negative adjusted association between social motives and craving was also consistent with Waddell et al. (2021), who found that higher social motives were associated with lower momentary craving during non-drinking periods. Conversely, Kumar et al. (2025) found that greater momentary endorsement of social motives was associated with higher craving among heavy-drinking young adults. Differences in the measurement of habitual versus momentary drinking motives, drinking context, and statistical adjustment may account for these discrepant findings. In the present study, the weak unadjusted correlation and stronger negative adjusted association may reflect the partitioning of shared variance among drinking motives. Furthermore, the association weakened after excluding potentially influential observations, warranting caution rather than interpreting social motives as protective against craving.
+
+Conformity motives did not demonstrate a statistically significant unique association with craving, consistent with findings from Waddell et al. (2021) and Kumar et al. (2025). Drinking to avoid social rejection may be more relevant in situations involving interpersonal pressure than during a laboratory baseline assessment. However, conformity motives were infrequently endorsed in the present sample, potentially limiting the ability to detect an association.
+
+Although AUDIT was positively correlated with craving, its adjusted association was not statistically significant. This finding suggests that drinking motives capture aspects of craving not fully represented by hazardous drinking severity. Nevertheless, the restricted variability in AUDIT scores may have attenuated this association, and the nonsignificant result does not establish that drinking severity is unrelated to craving.
+
+## Limitations
+
+Several limitations qualify these findings. First, the relatively small analytic sample (N = `r nobs(mod3)`) may have limited statistical power, coefficient precision, and model stability. Although coping and enhancement associations persisted in the sensitivity analysis, individual coefficient tests were exploratory, and no adjustment for multiple comparisons was applied. Furthermore, differences between motive coefficients were not formally tested.
+
+Second, the recruitment of heavy social drinkers without severe AUD or prior alcohol-related treatment seeking may have restricted variability in drinking severity. AUDIT scores ranged from `r min(alc$audit_tot)` to `r max(alc$audit_tot)` relative to the possible range of 0–40. The predominance of male participants further limits generalizability and the precision of estimated sex differences. Complete-case exclusion may also have introduced selection bias if missingness was systematically related to the analysis variables.
+
+Third, craving was measured at a single laboratory baseline assessment and may not adequately represent fluctuations in craving across emotional and interpersonal contexts. Reliance on self-report measures may also introduce shared method variance and response biases.
+
+Finally, the cross-sectional design precludes conclusions regarding temporal ordering or causality. The reported fit statistics describe explanatory performance within the observed sample rather than predictive accuracy in independent samples. Incremental explained variance also depends on the predictors included in each comparison model.
+
+## Implications and future directions
+
+The findings suggest that incorporating drinking motive assessments alongside conventional hazardous drinking measures may improve understanding of individual differences in craving. In particular, coping and enhancement motives may help identify relevant affective processes for further investigation, although their utility in informing treatment selection remains untested.
+
+Future research should replicate these findings in larger, more heterogeneous samples. EMA studies could examine whether internally focused drinking motives are associated with heightened craving during changes in affect, while experimentally manipulating emotional and interpersonal contexts could help clarify the conditions under which different motives are associated with craving. Longitudinal research could also determine whether drinking motives predict subsequent craving and alcohol-related outcomes beyond hazardous drinking severity.
+
+## Conclusion
+
+Drinking motives collectively accounted for additional variance in baseline alcohol craving beyond demographics and hazardous drinking severity. Coping and enhancement motives demonstrated positive adjusted associations consistent with previous laboratory and EMA research, whereas the negative association involving social motives was less robust. These findings highlight the potential value of assessing individuals' reasons for drinking alongside the severity of their drinking behaviour, while emphasizing the need for independent replication and further investigation of context-specific motivational processes.
+
+
+# References
+
+Bohn, M. J., Krahn, D. D., & Staehler, B. A. (1995). Development and initial validation of a measure of drinking urges in abstinent alcoholics. *Alcoholism: Clinical and Experimental Research, 19*(3), 600–606.
+
+Cavicchioli, M., Vassena, G., Movalli, M., & Maffei, C. (2020). Is craving a risk factor for substance use among treatment-seeking individuals with alcohol and other drugs use disorders? A meta-analytic review. *Drug and Alcohol Dependence, 212*, Article 108002. https://doi.org/10.1016/j.drugalcdep.2020.108002
+
+Cooper, M. L. (1994). Motivations for alcohol use among adolescents: Development and validation of a four-factor model. *Psychological Assessment, 6*(2), 117–128. https://doi.org/10.1037/1040-3590.6.2.117
+
+Cousijn, J., Luijten, M., & Wiers, R. W. (2014). Mechanisms underlying alcohol-approach action tendencies: The role of emotional primes and drinking motives. *Frontiers in Psychiatry, 5*, Article 44. https://doi.org/10.3389/fpsyt.2014.00044
+
+Gavigan, L., Prapavessis, H., & Chavarria, J. (2026). Walking away from alcohol urges: A preliminary test of the efficacy of moderate-intensity exercise for reducing alcohol craving in heavy social drinkers. *Addictive Behaviors, 179*, 108684. https://doi.org/10.1016/j.addbeh.2026.108684
+
+Kumar, L., Lam, P. H., Feeney, B. C., & Creswell, K. G. (2025). The impact of empathy on drinking motives, craving, and drink orders: An experimental study. Alcohol, Clinical and Experimental Research, 49(12), 2822–2835. https://doi.org/10.1111/acer.70184
+
+Saunders, J. B., Aasland, O. G., Babor, T. F., de la Fuente, J. R., & Grant, M. (1993). Development of the Alcohol Use Disorders Identification Test (AUDIT): WHO collaborative project on early detection of persons with harmful alcohol consumption–II. *Addiction, 88*(6), 791–804. https://doi.org/10.1111/j.1360-0443.1993.tb02093.x
+
+Stohs, M. E., Schneekloth, T. D., Geske, J. R., Biernacka, J. M., & Karpyak, V. M. (2019). Alcohol craving predicts relapse after residential addiction treatment. *Alcohol and Alcoholism, 54*(2), 167–172. https://doi.org/10.1093/alcalc/agy093
+
+Van Damme, J., Maes, L., Clays, E., Rosiers, J. F. M. T., Van Hal, G., & Hublet, A. (2013). Social motives for drinking in students should not be neglected in efforts to decrease problematic drinking. *Health Education Research, 28*(4), 640–650. https://doi.org/10.1093/her/cyt036
+
+Waddell, J. T., Sher, K. J., & Piasecki, T. M. (2021). Coping motives and negative affect: An ecological study of the antecedents of alcohol craving and alcohol use. *Psychology of Addictive Behaviors, 35*(5), 565–576. https://doi.org/10.1037/adb0000696
